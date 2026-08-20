@@ -1,0 +1,931 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>INFINITY MOBILE | Smartphones, Accessories & Deals</title>
+<meta name="description" content="Infinity Mobile - discover smartphones, accessories, latest mobile technology and exciting offers.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    font-family:'Inter',Arial,sans-serif;
+    background:#f5f6f8;
+    color:#111;
+    overflow-x:hidden;
+}
+
+a{
+    text-decoration:none;
+}
+
+.navbar{
+    position:sticky;
+    top:0;
+    z-index:1000;
+    min-height:72px;
+    padding:0 7%;
+    background:rgba(10,10,10,.94);
+    backdrop-filter:blur(15px);
+    color:white;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    box-shadow:0 5px 25px rgba(0,0,0,.15);
+}
+
+.logo{
+    font-size:24px;
+    font-weight:800;
+    letter-spacing:.8px;
+}
+
+.logo span{
+    color:#6ee7ff;
+}
+
+.nav-links{
+    display:flex;
+    align-items:center;
+    gap:28px;
+}
+
+.nav-links a{
+    color:white;
+    font-size:14px;
+    font-weight:600;
+    position:relative;
+}
+
+.nav-links a::after{
+    content:"";
+    position:absolute;
+    left:0;
+    bottom:-7px;
+    width:0;
+    height:2px;
+    background:#6ee7ff;
+    transition:.25s;
+}
+
+.nav-links a:hover::after{
+    width:100%;
+}
+
+.hero{
+    min-height:650px;
+    padding:75px 8%;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:50px;
+    color:white;
+    background:
+        radial-gradient(circle at 80% 30%,rgba(110,231,255,.28),transparent 30%),
+        radial-gradient(circle at 10% 90%,rgba(99,102,241,.28),transparent 30%),
+        linear-gradient(135deg,#070707,#161b2a 55%,#07131c);
+    overflow:hidden;
+}
+
+.hero-text{
+    max-width:650px;
+    animation:fadeUp .8s ease both;
+}
+
+.badge{
+    display:inline-block;
+    padding:8px 15px;
+    border:1px solid rgba(255,255,255,.25);
+    border-radius:999px;
+    color:#9beeff;
+    background:rgba(255,255,255,.07);
+    font-size:12px;
+    font-weight:700;
+    letter-spacing:1px;
+    text-transform:uppercase;
+    margin-bottom:20px;
+}
+
+.hero h1{
+    font-size:clamp(48px,7vw,82px);
+    line-height:.98;
+    letter-spacing:-4px;
+    margin-bottom:20px;
+}
+
+.hero h1 span{
+    color:#6ee7ff;
+}
+
+.hero h2{
+    font-size:24px;
+    margin-bottom:18px;
+    color:#ddd;
+}
+
+.hero p{
+    color:#bfc5d1;
+    line-height:1.7;
+    font-size:17px;
+    max-width:570px;
+}
+
+.hero-actions{
+    display:flex;
+    gap:14px;
+    flex-wrap:wrap;
+    margin-top:30px;
+}
+
+.btn{
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    padding:14px 24px;
+    border-radius:999px;
+    font-weight:700;
+    transition:.25s;
+}
+
+.btn-primary{
+    background:#6ee7ff;
+    color:#061018;
+}
+
+.btn-primary:hover{
+    transform:translateY(-3px);
+    box-shadow:0 12px 30px rgba(110,231,255,.25);
+}
+
+.btn-outline{
+    color:white;
+    border:1px solid rgba(255,255,255,.35);
+    background:rgba(255,255,255,.06);
+}
+
+.btn-outline:hover{
+    background:white;
+    color:#111;
+    transform:translateY(-3px);
+}
+
+.hero-phone{
+    width:min(430px,90vw);
+    display:flex;
+    justify-content:center;
+    animation:floatPhone 4s ease-in-out infinite;
+}
+
+.phone{
+    width:245px;
+    height:490px;
+    border:7px solid #222;
+    border-radius:38px;
+    background:linear-gradient(145deg,#172033,#05070b);
+    box-shadow:
+        0 35px 70px rgba(0,0,0,.55),
+        inset 0 0 0 2px #555;
+    position:relative;
+    overflow:hidden;
+    transform:rotate(5deg);
+}
+
+.phone::before{
+    content:"";
+    position:absolute;
+    width:85px;
+    height:22px;
+    border-radius:0 0 15px 15px;
+    background:#050505;
+    top:0;
+    left:50%;
+    transform:translateX(-50%);
+    z-index:3;
+}
+
+.phone-screen{
+    position:absolute;
+    inset:7px;
+    border-radius:30px;
+    background:
+        radial-gradient(circle at 70% 25%,rgba(110,231,255,.7),transparent 25%),
+        radial-gradient(circle at 25% 70%,rgba(99,102,241,.7),transparent 30%),
+        linear-gradient(145deg,#111827,#030712);
+    display:flex;
+    align-items:flex-end;
+    padding:25px;
+}
+
+.phone-screen div{
+    color:white;
+}
+
+.phone-screen strong{
+    display:block;
+    font-size:28px;
+}
+
+.quick-info{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    background:#0c0c0d;
+    color:white;
+}
+
+.info-item{
+    padding:25px 15px;
+    text-align:center;
+    border-right:1px solid #292929;
+}
+
+.info-item:last-child{
+    border-right:0;
+}
+
+.info-item strong{
+    display:block;
+    font-size:20px;
+    margin-bottom:6px;
+}
+
+.info-item span{
+    color:#999;
+    font-size:13px;
+}
+
+.section{
+    padding:80px 7%;
+}
+
+.section-heading{
+    text-align:center;
+    max-width:700px;
+    margin:0 auto 40px;
+}
+
+.section-heading small{
+    color:#4f46e5;
+    font-weight:800;
+    text-transform:uppercase;
+    letter-spacing:2px;
+}
+
+.section-heading h2{
+    font-size:42px;
+    margin:9px 0;
+    letter-spacing:-1px;
+}
+
+.section-heading p{
+    color:#666;
+    line-height:1.6;
+}
+
+.products{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:22px;
+    max-width:1200px;
+    margin:auto;
+}
+
+.product{
+    background:white;
+    border-radius:20px;
+    overflow:hidden;
+    border:1px solid #e7e7e7;
+    box-shadow:0 8px 25px rgba(0,0,0,.06);
+    transition:.3s;
+}
+
+.product:hover{
+    transform:translateY(-8px);
+    box-shadow:0 20px 40px rgba(0,0,0,.12);
+}
+
+.product-image{
+    height:260px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    background:linear-gradient(145deg,#f8f8fa,#e9edf3);
+    position:relative;
+}
+
+.phone-mini{
+    width:125px;
+    height:225px;
+    border-radius:24px;
+    background:linear-gradient(145deg,#263449,#111827);
+    border:5px solid #202020;
+    box-shadow:0 20px 30px rgba(0,0,0,.2);
+    position:relative;
+}
+
+.phone-mini::before{
+    content:"";
+    position:absolute;
+    top:0;
+    left:50%;
+    transform:translateX(-50%);
+    width:45px;
+    height:12px;
+    border-radius:0 0 10px 10px;
+    background:#090909;
+}
+
+.phone-mini.blue{background:linear-gradient(145deg,#55b7d9,#10233d)}
+.phone-mini.purple{background:linear-gradient(145deg,#a78bfa,#2d174d)}
+.phone-mini.green{background:linear-gradient(145deg,#65d6a4,#123b31)}
+.phone-mini.gold{background:linear-gradient(145deg,#f1c46d,#523b16)}
+
+.product-image img.real-phone{
+    width:78%;
+    height:90%;
+    object-fit:contain;
+    display:block;
+    filter:drop-shadow(0 18px 22px rgba(0,0,0,.18));
+    transition:transform .35s ease;
+}
+
+.product:hover .product-image img.real-phone{
+    transform:scale(1.06);
+}
+
+
+
+.offer{
+    position:absolute;
+    top:15px;
+    left:15px;
+    background:#111;
+    color:white;
+    padding:6px 10px;
+    border-radius:999px;
+    font-size:11px;
+    font-weight:700;
+}
+
+.product-info{
+    padding:22px;
+}
+
+.product-info h3{
+    font-size:20px;
+    margin-bottom:8px;
+}
+
+.product-info p{
+    color:#666;
+    font-size:13px;
+    line-height:1.5;
+    min-height:40px;
+}
+
+.price-row{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-top:18px;
+}
+
+.price{
+    font-size:20px;
+    font-weight:800;
+}
+
+.view-btn{
+    background:#111;
+    color:white;
+    padding:9px 14px;
+    border-radius:999px;
+    font-size:12px;
+    font-weight:700;
+}
+
+.categories{
+    background:#111;
+    color:white;
+}
+
+.category-grid{
+    max-width:1100px;
+    margin:auto;
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:18px;
+}
+
+.category{
+    padding:28px 20px;
+    border:1px solid #292929;
+    border-radius:18px;
+    text-align:center;
+    background:#171717;
+    transition:.3s;
+}
+
+.category:hover{
+    transform:translateY(-6px);
+    border-color:#6ee7ff;
+}
+
+.category-icon{
+    font-size:38px;
+    margin-bottom:12px;
+}
+
+.category h3{
+    margin-bottom:7px;
+}
+
+.category p{
+    color:#999;
+    font-size:13px;
+}
+
+.features{
+    background:white;
+}
+
+.feature-grid{
+    max-width:1100px;
+    margin:auto;
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:20px;
+}
+
+.feature{
+    padding:30px;
+    border:1px solid #e8e8e8;
+    border-radius:18px;
+    background:#fafafa;
+    transition:.3s;
+}
+
+.feature:hover{
+    transform:translateY(-7px);
+    box-shadow:0 15px 30px rgba(0,0,0,.08);
+}
+
+.feature-icon{
+    font-size:36px;
+    margin-bottom:15px;
+}
+
+.feature h3{
+    margin-bottom:8px;
+}
+
+.feature p{
+    color:#666;
+    line-height:1.6;
+}
+
+.contact{
+    background:linear-gradient(135deg,#111827,#080b12);
+    color:white;
+    text-align:center;
+}
+
+.contact p{
+    color:#b8bec9;
+    max-width:600px;
+    margin:12px auto 25px;
+    line-height:1.6;
+}
+
+footer{
+    background:#050505;
+    color:white;
+    text-align:center;
+    padding:38px 20px;
+}
+
+footer p{
+    color:#aaa;
+    line-height:1.7;
+}
+
+.social-link{
+    display:inline-flex;
+    margin-top:12px;
+    padding:11px 18px;
+    border:1px solid #444;
+    border-radius:999px;
+    color:white;
+    transition:.25s;
+}
+
+.social-link:hover{
+    background:white;
+    color:#111;
+}
+
+#topButton{
+    position:fixed;
+    right:20px;
+    bottom:20px;
+    width:48px;
+    height:48px;
+    border:0;
+    border-radius:50%;
+    background:#111;
+    color:white;
+    font-size:20px;
+    cursor:pointer;
+    opacity:0;
+    visibility:hidden;
+    transition:.3s;
+    z-index:999;
+}
+
+#topButton.show{
+    opacity:1;
+    visibility:visible;
+}
+
+.reveal{
+    opacity:0;
+    transform:translateY(30px);
+    transition:.7s ease;
+}
+
+.reveal.visible{
+    opacity:1;
+    transform:translateY(0);
+}
+
+@keyframes fadeUp{
+    from{opacity:0;transform:translateY(25px)}
+    to{opacity:1;transform:translateY(0)}
+}
+
+@keyframes floatPhone{
+    0%,100%{transform:translateY(0)}
+    50%{transform:translateY(-13px)}
+}
+
+@media(max-width:950px){
+    .products{grid-template-columns:repeat(2,1fr)}
+    .category-grid{grid-template-columns:repeat(2,1fr)}
+    .hero{padding:65px 6%}
+}
+
+@media(max-width:700px){
+    .navbar{
+        padding:15px 20px;
+        flex-direction:column;
+        gap:13px;
+    }
+
+    .nav-links{
+        gap:15px;
+        flex-wrap:wrap;
+        justify-content:center;
+    }
+
+    .nav-links a{
+        font-size:12px;
+    }
+
+    .hero{
+        flex-direction:column;
+        text-align:center;
+        padding:55px 20px 70px;
+    }
+
+    .hero p{
+        margin:auto;
+    }
+
+    .hero-actions{
+        justify-content:center;
+    }
+
+    .hero-phone{
+        width:100%;
+    }
+
+    .quick-info{
+        grid-template-columns:repeat(2,1fr);
+    }
+
+    .info-item{
+        border-bottom:1px solid #292929;
+    }
+
+    .section{
+        padding:65px 20px;
+    }
+
+    .section-heading h2{
+        font-size:34px;
+    }
+
+    .products,
+    .feature-grid,
+    .category-grid{
+        grid-template-columns:1fr;
+    }
+
+    .product-image{
+        height:280px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<nav class="navbar">
+    <div class="logo">INFINITY <span>MOBILE</span></div>
+
+    <div class="nav-links">
+        <a href="#home">Home</a>
+        <a href="#phones">Phones</a>
+        <a href="#categories">Categories</a>
+        <a href="#features">Why Us</a>
+        <a href="#contact">Contact</a>
+    </div>
+</nav>
+
+<section class="hero" id="home">
+    <div class="hero-text">
+        <span class="badge">Latest Smartphones • Best Deals</span>
+
+        <h1>Your Next <span>Smartphone</span> Starts Here.</h1>
+
+        <h2>Powerful phones. Smart prices. Trusted service.</h2>
+
+        <p>
+            Welcome to Infinity Mobile — your destination for the latest
+            smartphones, accessories and mobile technology. Find the phone
+            that fits your style, performance needs and budget.
+        </p>
+
+        <div class="hero-actions">
+            <a href="#phones" class="btn btn-primary">Explore Phones</a>
+            <a href="#contact" class="btn btn-outline">Contact Us</a>
+        </div>
+    </div>
+
+    <div class="hero-phone">
+        <div class="phone">
+            <div class="phone-screen">
+                <div>
+                    <strong>THIS IS A TESTING SITE</strong>
+                    <small>INFINITY MOBILE</small>
+                    <strong>Smart.</strong>
+                    <span>Powerful.</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="quick-info">
+    <div class="info-item">
+        <strong>Latest</strong>
+        <span>Smartphone Models</span>
+    </div>
+    <div class="info-item">
+        <strong>Best</strong>
+        <span>Value Deals</span>
+    </div>
+    <div class="info-item">
+        <strong>Trusted</strong>
+        <span>Mobile Service</span>
+    </div>
+    <div class="info-item">
+        <strong>100%</strong>
+        <span>Customer Focus</span>
+    </div>
+</section>
+
+<section class="section reveal" id="phones">
+    <div class="section-heading">
+        <small>Featured Collection</small>
+        <h2>Popular Smartphones</h2>
+        <p>Explore the latest Apple and Samsung smartphones, including the newest flagship and premium models.</p>
+    </div>
+
+    <div class="products">
+
+        <article class="product">
+            <div class="product-image">
+                <span class="offer">APPLE PRO</span>
+                <img class="real-phone" src="https://www.thewirelessage.com/cdn/shop/files/17ProCosmicOrange.jpg?v=1757707773" alt="Apple iPhone 17 Pro" loading="lazy">
+            </div>
+            <div class="product-info">
+                <h3>iPhone 17 Pro</h3>
+                <p>Apple's latest Pro iPhone with advanced performance, cameras and a premium design.</p>
+                <div class="price-row">
+                    <span class="price">From ₹1,34,900</span>
+                    <a href="#contact" class="view-btn">Enquire</a>
+                </div>
+            </div>
+        </article>
+
+        <article class="product">
+            <div class="product-image">
+                <span class="offer">APPLE</span>
+                <img class="real-phone" src="https://smartkoshk.com/cdn/shop/files/m3_85a6c727-0d9e-43ef-a470-24b24475cd5a.png?v=1757596210" alt="Apple iPhone Air" loading="lazy">
+            </div>
+            <div class="product-info">
+                <h3>iPhone Air</h3>
+                <p>A slim new iPhone model with a premium design and the latest Apple experience.</p>
+                <div class="price-row">
+                    <span class="price">From ₹1,19,900</span>
+                    <a href="#contact" class="view-btn">Enquire</a>
+                </div>
+            </div>
+        </article>
+
+        <article class="product">
+            <div class="product-image">
+                <span class="offer">SAMSUNG NEW</span>
+                <img class="real-phone" src="https://future.com.kw/cdn/shop/files/imageye___-_imgi_289_08Cream-SamsungGalaxyZFold8.webp?v=1785760947" alt="Samsung Galaxy Z Fold8" loading="lazy">
+            </div>
+            <div class="product-info">
+                <h3>Galaxy Z Fold8 Ultra</h3>
+                <p>Samsung's new foldable flagship built for a larger, more immersive mobile experience.</p>
+                <div class="price-row">
+                    <span class="price">Enquire for price</span>
+                    <a href="#contact" class="view-btn">Enquire</a>
+                </div>
+            </div>
+        </article>
+
+        <article class="product">
+            <div class="product-image">
+                <span class="offer">SAMSUNG</span>
+                <img class="real-phone" src="https://tiendadonde.com/cdn/shop/files/001_1780506950.jpg?crop=center&height=600&v=1780506993&width=600" alt="Samsung Galaxy S26 Ultra" loading="lazy">
+            </div>
+            <div class="product-info">
+                <h3>Galaxy S26 Ultra</h3>
+                <p>Samsung's flagship Galaxy S26 Ultra with advanced AI, camera and performance features.</p>
+                <div class="price-row">
+                    <span class="price">From ₹1,39,999</span>
+                    <a href="#contact" class="view-btn">Enquire</a>
+                </div>
+            </div>
+        </article>
+
+    </div>
+
+    <p style="text-align:center; margin:28px auto 0; color:#777; font-size:13px; max-width:760px;">
+        Product photos are used for presentation. Model names are based on current Apple and Samsung product pages checked in August 2026.
+        Prices and availability can change.
+    </p>
+</section>
+
+<section class="section categories reveal" id="categories">
+    <div class="section-heading">
+        <small>Shop By Category</small>
+        <h2>Everything Mobile</h2>
+        <p>Find phones and accessories for your daily needs.</p>
+    </div>
+
+    <div class="category-grid">
+
+        <div class="category">
+            <div class="category-icon">📱</div>
+            <h3>Smartphones</h3>
+            <p>Latest phones for every budget.</p>
+        </div>
+
+        <div class="category">
+            <div class="category-icon">🎧</div>
+            <h3>Audio</h3>
+            <p>Earbuds, headphones and speakers.</p>
+        </div>
+
+        <div class="category">
+            <div class="category-icon">🔋</div>
+            <h3>Chargers</h3>
+            <p>Fast chargers and power accessories.</p>
+        </div>
+
+        <div class="category">
+            <div class="category-icon">🛡️</div>
+            <h3>Protection</h3>
+            <p>Cases, screen guards and more.</p>
+        </div>
+
+    </div>
+</section>
+
+<section class="section features reveal" id="features">
+    <div class="section-heading">
+        <small>Why Infinity Mobile</small>
+        <h2>More Than Just a Mobile Shop</h2>
+        <p>We focus on making your mobile shopping experience simple and reliable.</p>
+    </div>
+
+    <div class="feature-grid">
+
+        <div class="feature">
+            <div class="feature-icon">📱</div>
+            <h3>Latest Technology</h3>
+            <p>Discover modern smartphones and mobile accessories in one place.</p>
+        </div>
+
+        <div class="feature">
+            <div class="feature-icon">💰</div>
+            <h3>Smart Deals</h3>
+            <p>Explore attractive prices and value-focused options for different budgets.</p>
+        </div>
+
+        <div class="feature">
+            <div class="feature-icon">🤝</div>
+            <h3>Customer Support</h3>
+            <p>Get helpful guidance when choosing the right phone or accessory.</p>
+        </div>
+
+    </div>
+</section>
+
+<section class="section contact reveal" id="contact">
+    <div class="section-heading">
+        <small style="color:#6ee7ff;">Get In Touch</small>
+        <h2>Looking for a New Phone?</h2>
+        <p>
+            Contact Infinity Mobile to ask about smartphones, accessories,
+            availability and current offers.
+        </p>
+
+        <div class="hero-actions" style="justify-content:center;">
+            <a href="tel:+919999999999" class="btn btn-primary">📞 Call Us</a>
+            <a href="mailto:infinitymobile999@gmail.com" class="btn btn-outline">✉ Email Us</a>
+        </div>
+    </div>
+</section>
+
+<footer>
+    <p><strong>INFINITY MOBILE</strong> — Smartphones & Mobile Accessories</p>
+
+    <p>© 2026 Infinity Mobile. Educational Project.</p>
+
+    <a
+        class="social-link"
+        href="https://www.threads.com/@infinitymobile999?xmt=AQG0LyBXQHkTS49GNJGsFWaPTt8n-Fje9z3aIt2rjD5uZbE"
+        target="_blank"
+        rel="noopener noreferrer"
+    >
+        Follow us on Threads @infinitymobile999
+    </a>
+</footer>
+
+<button id="topButton" aria-label="Back to top">↑</button>
+
+<script>
+const topButton = document.getElementById("topButton");
+
+window.addEventListener("scroll", function(){
+    if(window.scrollY > 500){
+        topButton.classList.add("show");
+    }else{
+        topButton.classList.remove("show");
+    }
+});
+
+topButton.addEventListener("click", function(){
+    window.scrollTo({
+        top:0,
+        behavior:"smooth"
+    });
+});
+
+const revealItems = document.querySelectorAll(".reveal");
+
+const observer = new IntersectionObserver(function(entries){
+    entries.forEach(function(entry){
+        if(entry.isIntersecting){
+            entry.target.classList.add("visible");
+        }
+    });
+},{threshold:.12});
+
+revealItems.forEach(function(item){
+    observer.observe(item);
+});
+</script>
+
+</body>
+</html>
